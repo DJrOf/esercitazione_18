@@ -31,12 +31,28 @@ class _MovieListWidgetState extends State<MovieListWidget> {
                   subtitle: Text(
                     'Anno: ${movie.year} - Durata: ${movie.duration} \n Trama: ${movie.plot}',
                   ),
-                  onTap: () {
-                    showDialog(
-                      context: context,
-                      builder: (_) => MovieFormDialog(movie: movie),
-                    );
-                  },
+                  trailing: Wrap(
+                    spacing: 8,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.edit, color: Colors.blue),
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (_) => MovieFormDialog(movie: movie),
+                          );
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete, color: Colors.red),
+                        onPressed: () {
+                          context
+                              .read<MovieViewModel>()
+                              .deleteMovie(movie.id!);
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
