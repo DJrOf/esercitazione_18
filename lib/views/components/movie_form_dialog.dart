@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../models/movie.dart';
 import '../../viewmodels/movie_view_model.dart';
+import 'custon_text_filed.dart';
 
 class MovieFormDialog extends StatefulWidget {
   final Movie? movie;
@@ -72,34 +73,34 @@ class _MovieFormDialogState extends State<MovieFormDialog> {
           key: _formKey,
           child: Column(
             children: [
-              TextFormField(
+              CustonTextFiled(
                 controller: _titleController,
-                decoration: const InputDecoration(labelText: 'Titolo'),
+                label: 'Titolo',
+                keyboardType: TextInputType.text,
                 validator: (value) => value == null || value.isEmpty
                     ? 'campo obbligatorio'
                     : null,
               ),
-              TextFormField(
+              CustonTextFiled(
                 controller: _durationController,
-                decoration:
-                    const InputDecoration(labelText: 'durata in minuti'),
+                label: 'Durata (minuti)',
                 keyboardType: TextInputType.number,
                 validator: (value) =>
                     value == null || int.tryParse(value) == null
                         ? 'inserisci un numero'
                         : null,
               ),
-              TextFormField(
+              CustonTextFiled(
                 controller: _plotController,
-                decoration: const InputDecoration(labelText: 'trama'),
+                label: 'trama',
+                keyboardType: TextInputType.text,
                 validator: (value) => value == null || value.isEmpty
                     ? 'trama obbligatoria'
                     : null,
               ),
-              TextFormField(
+              CustonTextFiled(
                 controller: _yearController,
-                decoration:
-                    const InputDecoration(labelText: 'anno di uscita'),
+                label: 'anno di uscita',
                 keyboardType: TextInputType.number,
                 validator: (value) =>
                     value == null || int.tryParse(value) == null
